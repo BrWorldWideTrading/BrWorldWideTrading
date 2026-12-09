@@ -27,11 +27,14 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 // Update your verified contact details here
 const CONTACT_INFO = {
   email: "info@brworldwidetrading.com",
-  phoneDisplay: "+91 00000 00000",
-  phoneHref: "tel:+910000000000",
-  whatsappHref: "https://wa.me/910000000000",
+  phoneDisplay: "+91 80970 76655",
+  phoneDisplay2: "+91 74004 14500",
+  phoneHref: "tel:+918097076655",
+  phoneHref2: "tel:+917400414500",
+  whatsappHref: "https://wa.me/918097076655",
+  whatsappHref2: "https://wa.me/917400414500",
   officeLocation: "India • International Trade Desk",
-  hours: "Mon – Sat, 9:00 AM – 6:30 PM IST",
+  hours: "Mon – Sat, IST",
 };
 
 // Hero Background Media (Drop a local clip at public/contact-video.mp4 to override)
@@ -825,6 +828,23 @@ const Contact = () => {
                         </p>
                         <p className="text-sm font-semibold text-white group-hover:text-[#48D9C5] transition-colors">
                           {CONTACT_INFO.phoneDisplay}
+                        </p>
+                      </div>
+                    </a>
+
+                    <a
+                      href={CONTACT_INFO.phoneHref2}
+                      className="flex items-start gap-3.5 group"
+                    >
+                      <div className="w-10 h-10 rounded-xl bg-white/10 text-[#48D9C5] flex items-center justify-center shrink-0 group-hover:bg-[#1EA896] group-hover:text-white transition-colors">
+                        <RiPhoneLine size={19} />
+                      </div>
+                      <div>
+                        <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                          Phone Line
+                        </p>
+                        <p className="text-sm font-semibold text-white group-hover:text-[#48D9C5] transition-colors">
+                          {CONTACT_INFO.phoneDisplay2}
                         </p>
                       </div>
                     </a>

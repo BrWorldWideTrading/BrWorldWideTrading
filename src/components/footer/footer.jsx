@@ -29,7 +29,7 @@ const QUICK_LINKS = [
 
 const EXPORT_LINKS = [
   { name: "Coffee", path: "/contact?product=Coffee" },
-  { name: "Brazilian Sugar", path: "/contact?product=Brazilian%20Sugar" },
+  { name: "ICUMSA 45 Sugar", path: "/contact?product=Brazilian%20Sugar" },
   { name: "Soybeans", path: "/contact?product=Soybeans" },
   { name: "Corn (Yellow Maize)", path: "/contact?product=Corn%20(Yellow%20Maize)" },
   { name: "Beef & Poultry", path: "/contact?product=Beef%20%26%20Poultry" },
@@ -43,13 +43,16 @@ const EXPORT_LINKS = [
 // Update with your verified company channels
 const FOOTER_CONTACT = {
   email: "info@brworldwidetrading.com",
-  phoneDisplay: "+91 00000 00000",
-  phoneHref: "tel:+910000000000",
-  whatsappHref: "https://wa.me/910000000000",
+  phoneDisplay: "+91 80970 76655",
+  phoneHref: "tel:+918097076655",
+  whatsappHref: "https://wa.me/918097076655",
+  phoneDisplay2: "+91 74004 14500",
+  phoneHref2: "tel:+917400414500",
+  whatsappHref2: "https://wa.me/917400414500",
   linkedinHref: "https://linkedin.com",
   instagramHref: "https://instagram.com",
   location: "India • International Trade Desk",
-  hours: "Mon – Sat, 9:00 AM – 6:30 PM IST",
+  hours: "Mon – Sat, IST",
 };
 
 const Footer = () => {
@@ -278,6 +281,18 @@ const Footer = () => {
                     className="text-[#48D9C5] shrink-0 mt-0.5"
                   />
                   <span>{FOOTER_CONTACT.phoneDisplay}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={FOOTER_CONTACT.phoneHref2}
+                  className="flex items-start gap-3 text-slate-300 hover:text-white transition-colors"
+                >
+                  <RiPhoneLine
+                    size={18}
+                    className="text-[#48D9C5] shrink-0 mt-0.5"
+                  />
+                  <span>{FOOTER_CONTACT.phoneDisplay2}</span>
                 </a>
               </li>
               <li className="flex items-start gap-3 text-slate-300">

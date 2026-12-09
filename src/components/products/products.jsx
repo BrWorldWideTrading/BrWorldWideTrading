@@ -61,7 +61,7 @@ const PRODUCTS_CATALOG = [
   },
   {
     id: "sugar",
-    name: "Brazilian Sugar",
+    name: "ICUMSA 45 Sugar",
     category: "agro",
     badge: "Major Export",
     origin: "Brazil (Santos / Paranaguá)",

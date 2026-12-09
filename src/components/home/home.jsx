@@ -44,23 +44,23 @@ const MARQUEE_ITEMS = [
 ];
 
 const STATS = [
-  { value: 35, suffix: "+", label: "Countries Connected" },
-  { value: 120, suffix: "+", label: "Verified Global Suppliers" },
-  { value: 4500, suffix: "+", label: "Shipments Fulfilled" },
+  { value: 15, suffix: "+", label: "Countries Connected" },
+  { value: 30, suffix: "+", label: "Verified Global Suppliers" },
+  { value: 120, suffix: "+", label: "Shipments Fulfilled" },
   { value: 98, suffix: "%", label: "On-Time Dispatch Rate" },
 ];
 
 const PRODUCTS = [
   {
     title: "Garments & Textiles",
-    desc: "T-shirts, shirts, trousers, uniforms, fabrics and other apparel.",
+    desc: "Europian style polo-neck T-shirts, shirts, trousers, uniforms, fabrics, Indian ethnic wear and other apparel.",
     tag: "Apparel & Uniforms",
     image:
       "https://images.pexels.com/photos/581087/pexels-photo-581087.jpeg?auto=compress&cs=tinysrgb&w=1000",
     alt: "Neatly folded stack of assorted garments and t-shirts",
   },
   {
-    title: "Brazilian Sugar",
+    title: "ICUMSA 45 Sugar",
     desc: "Sugar sourcing, wholesale supply and international distribution.",
     tag: "Wholesale Supply",
     image:

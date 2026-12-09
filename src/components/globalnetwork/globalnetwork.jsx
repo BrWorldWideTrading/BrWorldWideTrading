@@ -25,252 +25,288 @@ import Footer from "../footer/footer";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-// Hero Background Media (Drop a local clip in public/network-video.mp4 to override)
+// Hero Background Media (Drop a local clip in public/network-video.mp4 if you prefer local hosting)
 const NETWORK_HERO_POSTER =
   "https://images.pexels.com/photos/3063470/pexels-photo-3063470.jpeg?auto=compress&cs=tinysrgb&w=1920";
 
 const NETWORK_HERO_VIDEOS = [
-  'https://www.pexels.com/download/video/32243654/'
+  "https://www.pexels.com/download/video/32243654/",
 ];
 
 const REGIONS = [
-  { id: "all", label: "All Regions" },
-  { id: "south-america", label: "South America" },
-  { id: "india", label: "India & South Asia" },
-  { id: "mea", label: "Middle East & Africa" },
-  { id: "europe", label: "Europe" },
-  { id: "apac", label: "Asia-Pacific" },
+  { id: "all", label: "All European & Origin Lanes" },
+  { id: "italy", label: "Italy (Key Market)" },
+  { id: "west-europe", label: "Western & Northern Europe" },
+  { id: "south-europe", label: "Spain, France & Med" },
+  { id: "east-europe", label: "Central & Eastern Europe" },
+  { id: "origins", label: "Origin Hubs (Brazil & India)" },
 ];
 
 // Coordinates mapped to a 1000x460 stylized maritime grid viewBox
 const MAP_HUBS = [
   {
-    id: "santos",
-    name: "Santos / Paranaguá",
-    region: "south-america",
-    role: "Primary Origin Hub",
-    x: 318,
-    y: 332,
+    id: "italy",
+    name: "Italy (Genoa / Trieste)",
+    region: "italy",
+    role: "Flagship EU Sales Market",
+    x: 518,
+    y: 146,
+    labelX: 530,
+    labelY: 164,
+    anchor: "start",
+    featured: true,
   },
   {
-    id: "rotterdam",
-    name: "Rotterdam / Antwerp",
-    region: "europe",
-    role: "European Gateway",
+    id: "west-europe",
+    name: "Rotterdam / Hamburg",
+    region: "west-europe",
+    role: "Northern EU Gateway",
     x: 492,
-    y: 128,
+    y: 108,
+    labelX: 492,
+    labelY: 92,
+    anchor: "middle",
   },
   {
-    id: "jebel-ali",
-    name: "Dubai (Jebel Ali)",
-    region: "mea",
-    role: "MEA Trade Hub",
-    x: 618,
-    y: 218,
+    id: "south-europe",
+    name: "Valencia / Marseille",
+    region: "south-europe",
+    role: "Iberia & France Sales",
+    x: 462,
+    y: 148,
+    labelX: 448,
+    labelY: 152,
+    anchor: "end",
   },
   {
-    id: "mundra",
+    id: "east-europe",
+    name: "Gdansk / Constanța",
+    region: "east-europe",
+    role: "Central & Eastern EU",
+    x: 558,
+    y: 118,
+    labelX: 570,
+    labelY: 122,
+    anchor: "start",
+  },
+  {
+    id: "brazil",
+    name: "Santos / Paranaguá (Brazil)",
+    region: "origins",
+    role: "Commodity Origin Hub",
+    x: 312,
+    y: 332,
+    labelX: 312,
+    labelY: 356,
+    anchor: "middle",
+  },
+  {
+    id: "india",
     name: "Mundra / JNPT (India)",
-    region: "india",
+    region: "origins",
     role: "Cotton & Textile Origin",
-    x: 682,
+    x: 688,
     y: 238,
-  },
-  {
-    id: "durban",
-    name: "Mombasa / Durban",
-    region: "mea",
-    role: "Africa Corridor",
-    x: 562,
-    y: 356,
-  },
-  {
-    id: "singapore",
-    name: "Singapore / Shanghai",
-    region: "apac",
-    role: "Asia-Pacific Hub",
-    x: 785,
-    y: 278,
+    labelX: 688,
+    labelY: 262,
+    anchor: "middle",
   },
 ];
 
 const SHIPPING_LANES = [
   {
-    id: "br-eu",
+    id: "br-it",
     from: "Santos (Brazil)",
-    to: "Rotterdam (EU)",
-    regions: ["south-america", "europe"],
-    commodities: "Coffee, Soybeans, Brazilian Sugar",
-    mode: "Container FCL & Bulk Vessel",
-    d: "M 318 332 Q 372 190 492 128",
+    to: "Genoa & Trieste (Italy)",
+    regions: ["italy", "origins"],
+    commodities: "Green Coffee (Arabica/Robusta), Brazilian Sugar, Soybeans & Beef",
+    mode: "Container FCL & 40ft Reefer",
+    d: "M 312 332 Q 402 218 518 146",
   },
   {
-    id: "br-mea",
-    from: "Paranaguá (Brazil)",
-    to: "Dubai — Jebel Ali (UAE)",
-    regions: ["south-america", "mea"],
-    commodities: "Brazilian Sugar, Beef & Poultry (Reefer), Corn",
-    mode: "40ft Reefer & Bulk Carrier",
-    d: "M 318 332 Q 478 242 618 218",
-  },
-  {
-    id: "in-eu",
+    id: "in-it",
     from: "Mundra / JNPT (India)",
-    to: "Rotterdam / Antwerp (EU)",
-    regions: ["india", "europe"],
-    commodities: "Indian Cotton Bales, Yarn, Fabrics & Garments",
-    mode: "20ft / 40ft HC FCL",
-    d: "M 682 238 Q 582 146 492 128",
+    to: "Genoa, Naples & Milan (Italy)",
+    regions: ["italy", "origins"],
+    commodities: "Indian Cotton Bales, Combed Yarn, Fabrics & Garments",
+    mode: "Suez Direct FCL + Inland Rail",
+    d: "M 688 238 Q 612 174 518 146",
   },
   {
-    id: "in-mea",
+    id: "br-nw-eu",
+    from: "Santos / Paranaguá (Brazil)",
+    to: "Rotterdam, Antwerp & Hamburg",
+    regions: ["west-europe", "origins"],
+    commodities: "Soybeans, Yellow Corn, Coffee, Sugar & Frozen Poultry",
+    mode: "Bulk Vessel, FCL & Reefer",
+    d: "M 312 332 Q 368 182 492 108",
+  },
+  {
+    id: "in-nw-eu",
     from: "Mundra / Tuticorin (India)",
-    to: "Dubai & East Africa",
-    regions: ["india", "mea"],
-    commodities: "Textiles, Cotton Yarn, Garments & Agro",
-    mode: "Short-Sea FCL & LCL",
-    d: "M 682 238 Q 652 212 618 218",
+    to: "Rotterdam, Hamburg & Antwerp",
+    regions: ["west-europe", "origins"],
+    commodities: "Indian Cotton Yarn, Greige Fabrics, Uniforms & Apparel",
+    mode: "Weekly 20ft / 40ft HC FCL",
+    d: "M 688 238 Q 590 132 492 108",
   },
   {
-    id: "in-apac",
-    from: "JNPT / Tuticorin (India)",
-    to: "Singapore & Far East",
-    regions: ["india", "apac"],
-    commodities: "Raw Cotton, Combed Yarn & Textiles",
-    mode: "Weekly Container Sailings",
-    d: "M 682 238 Q 738 244 785 278",
+    id: "br-iberia",
+    from: "Brazil Origin Ports",
+    to: "Valencia, Barcelona & Marseille",
+    regions: ["south-europe", "origins"],
+    commodities: "Coffee, Brazilian Sugar, Feed Corn & Frozen Protein",
+    mode: "Direct Med Container Service",
+    d: "M 312 332 Q 365 224 462 148",
   },
   {
-    id: "mea-af",
-    from: "Middle East Terminals",
-    to: "Durban & Global Refineries",
-    regions: ["mea", "south-america"],
-    commodities: "Crude Oil Allocations & Consolidated Agro",
-    mode: "Marine Tanker & Feeder Vessel",
-    d: "M 618 218 Q 610 295 562 356",
+    id: "in-cee",
+    from: "India & Med Feeders",
+    to: "Gdansk, Koper & Constanța (CEE)",
+    regions: ["east-europe", "origins"],
+    commodities: "Cotton Textiles, Apparel, Refined Sugar & Agro Lots",
+    mode: "Feeder Vessel & EU Intermodal",
+    d: "M 688 238 Q 638 148 558 118",
   },
+];
+
+const EUROPEAN_COUNTRIES = [
+  "Italy",
+  "Germany",
+  "Netherlands",
+  "Belgium",
+  "France",
+  "Spain",
+  "Portugal",
+  "Poland",
+  "Austria",
+  "Switzerland",
+  "Greece",
+  "Romania",
+  "Czechia",
+  "United Kingdom",
 ];
 
 const REGIONAL_HUBS = [
   {
-    id: "south-america",
-    region: "South America",
-    role: "Major Export Origin",
-    ports: "Santos • Paranaguá • Itajaí",
+    id: "italy",
+    region: "Italy — Core Sales Market",
+    role: "Flagship EU Destination",
+    ports: "Genoa • Trieste • La Spezia • Naples",
     commodities: [
-      "Brazilian Sugar (ICUMSA 45 / VHP)",
-      "Arabica & Robusta Coffee",
-      "Soybeans & Yellow Corn",
-      "Export-Licensed Beef & Poultry",
+      "Green Arabica & Robusta Coffee for Italian Roasters",
+      "Indian Cotton Yarns, Fabrics & Garment Sourcing",
+      "Brazilian Sugar & Food-Processing Commodities",
+      "Inland Distribution to Milan, Turin, Veneto & Bologna",
     ],
     summary:
-      "Core agricultural and protein sourcing corridor with direct mill, cooperative, and cold-chain export terminal connections.",
+      "One of our most active European sales corridors—serving Italian textile buyers, coffee roasters, and wholesale food distributors through major Tyrrhenian and Adriatic gateways.",
   },
   {
-    id: "india",
-    region: "India & South Asia",
-    role: "Producer & Textile Origin",
-    ports: "Mundra • Nhava Sheva (JNPT) • Tuticorin",
+    id: "west-europe",
+    region: "Western & Northern Europe",
+    role: "Primary EU Import Gateways",
+    ports: "Rotterdam • Antwerp • Hamburg • Felixstowe",
     commodities: [
-      "Indian Raw Cotton Bales (Shankar-6, MCU-5)",
-      "Carded & Combed Cotton Yarns",
-      "Greige & Finished Fabrics",
-      "T-Shirts, Uniforms & Apparel Runs",
+      "Bulk & Containerized Soybeans and Yellow Corn",
+      "Wholesale Coffee, Sugar & Verified Agro Lots",
+      "Combed Indian Cotton, Workwear & Retail Apparel",
+      "Inland Barge & Rail Reach into Germany, Benelux & Austria",
     ],
     summary:
-      "Backed by an extensive base of Indian cotton producers, ginners, spinning mills, and cut-and-sew export units.",
+      "High-volume entry points serving industrial food processors, grain merchants, and apparel importers across the Netherlands, Germany, Belgium, and neighboring markets.",
   },
   {
-    id: "mea",
-    region: "Middle East & Africa",
-    role: "Distribution & Energy Hub",
-    ports: "Jebel Ali (UAE) • Jeddah • Mombasa • Durban",
+    id: "south-europe",
+    region: "Spain, France & Mediterranean",
+    role: "Southern Europe Sales",
+    ports: "Valencia • Barcelona • Marseille • Piraeus",
     commodities: [
-      "Wholesale Sugar & Grain Imports",
-      "Halal Beef & Poultry Cold Chain",
-      "Crude Oil & Petroleum Allocations",
-      "Apparel & Uniform Distribution",
+      "Brazilian Sugar & Coffee Wholesale Distribution",
+      "Cotton Textiles & Finished Garments from India",
+      "Feed Maize & Crushing Soybeans",
+      "Temperature-Controlled Beef & Poultry (-18°C)",
     ],
     summary:
-      "Strategic re-export and commercial import gateway supporting high-frequency container, reefer, and tanker movements.",
+      "Fast Mediterranean maritime access supporting commercial wholesalers, fashion supply chains, and regional importers across Spain, France, Portugal, and Greece.",
   },
   {
-    id: "europe",
-    region: "Europe",
-    role: "Destination & Compliance Market",
-    ports: "Rotterdam • Antwerp • Hamburg",
+    id: "east-europe",
+    region: "Central & Eastern Europe",
+    role: "Expanding EU Corridors",
+    ports: "Gdansk • Koper • Constanța • Varna",
     commodities: [
-      "Green Coffee & Specialty Lots",
-      "Feed & Crushing Soybeans",
-      "Cotton Yarns & Finished Apparel",
-      "Certified Agro Commodities",
+      "Indian Cotton Bales, Spinning Yarns & Fabrics",
+      "Uniforms, T-Shirts & Wholesale Garment Lots",
+      "Refined Sugar & Bulk Agricultural Commodities",
+      "Intermodal Rail & Road Delivery Across CEE",
     ],
     summary:
-      "Structured around strict EU phytosanitary, traceability, and third-party inspection documentation standards.",
+      "Growing B2B distribution across Poland, Czechia, Romania, and Adriatic-linked markets backed by consolidated ocean-plus-rail delivery options.",
   },
   {
-    id: "apac",
-    region: "Asia-Pacific",
-    role: "Manufacturing & Maritime Corridor",
-    ports: "Singapore • Shanghai • Port Klang",
+    id: "origins",
+    region: "Brazil & India — Origin Supply",
+    role: "Direct Producer Network",
+    ports: "Santos • Paranaguá • Mundra • JNPT • Tuticorin",
     commodities: [
-      "Indian Cotton & Spinning Inputs",
-      "Bulk Soybeans & Yellow Maize",
-      "Frozen Protein Consignments",
-      "Transshipment Consolidation",
+      "Brazil: Coffee, Sugar, Soybeans, Corn, Beef & Poultry",
+      "India: Extensive Cotton Producers, Ginners & Textile Mills",
+      "Global Energy Desk: Crude Oil Allocations (KYC Verified)",
+      "Pre-Shipment SGS / Intertek Inspection at Loading Ports",
     ],
     summary:
-      "Connects high-volume Asian textile mills, feed processors, and transshipment terminals with origin suppliers.",
+      "Our dual sourcing backbone connects European buyers directly with vetted mills, cooperatives, and export plants—cutting out unnecessary brokerage layers.",
   },
 ];
 
 const FREIGHT_MODES = [
   {
     icon: RiShipLine,
-    title: "Ocean FCL, LCL & Breakbulk",
-    subtitle: "Dry Cargo & Bulk Vessels",
-    desc: "20ft/40ft containers for cotton, garments, and bagged coffee, plus chartered bulk holds for sugar, soybeans, and corn.",
+    title: "Ocean FCL & Bulk to EU Ports",
+    subtitle: "Direct Mediterranean & North Sea",
+    desc: "Regular 20ft/40ft container sailings into Genoa, Trieste, Rotterdam, Hamburg, and Valencia, plus bulk vessels for grain and sugar.",
+  },
+  {
+    icon: RiTruckLine,
+    title: "European Rail & Road Delivery",
+    subtitle: "Port-to-Warehouse EU Logistics",
+    desc: "Coordinated intermodal onward haulage from Italian and North Sea terminals directly to inland warehouses across Europe.",
   },
   {
     icon: RiTempColdLine,
     title: "Cold-Chain Reefers (-18°C)",
-    subtitle: "Temperature-Controlled Cargo",
-    desc: "40ft High-Cube reefer logistics with continuous temperature monitoring for frozen beef and poultry shipments.",
-  },
-  {
-    icon: RiAnchorLine,
-    title: "Marine Tanker Logistics",
-    subtitle: "Energy & Crude Oil",
-    desc: "FOB terminal loading and CIF discharge coordination for qualified crude oil allocations under strict KYC compliance.",
+    subtitle: "Frozen Beef & Poultry",
+    desc: "40ft High-Cube reefer containers with continuous temperature logs for export-licensed protein shipments into eligible EU ports.",
   },
   {
     icon: RiPlaneLine,
-    title: "Air Freight & Samples",
-    subtitle: "Priority & Pre-Production",
-    desc: "Expedited air dispatch for urgent garment lots, textile swatches, and pre-contract quality verification samples.",
+    title: "Air Freight & Buyer Samples",
+    subtitle: "Fast Commercial Turnaround",
+    desc: "Express air dispatch for pre-order coffee samples, Indian cotton swatches, lab dips, and urgent apparel restocks into Europe.",
   },
 ];
 
 const COMPLIANCE_STANDARDS = [
   {
     icon: RiShieldCheckLine,
-    title: "SGS / Intertek Inspections",
-    desc: "Independent quantity, weight, moisture, and grade inspections arranged at port of loading prior to sealing.",
+    title: "EU Entry & Inspection Alignment",
+    desc: "Pre-shipment SGS or Intertek weight, grade, and quality checks coordinated at origin to support smooth European port clearance.",
   },
   {
     icon: RiFileList3Line,
-    title: "Clean Export Documentation",
-    desc: "Bills of Lading, Certificates of Origin, Phytosanitary, Veterinary, Halal, and HVI cotton reports managed accurately.",
+    title: "Complete Export Paperwork",
+    desc: "Commercial invoices, Bills of Lading, Certificates of Origin, phytosanitary reports, HVI cotton specs, and health certificates.",
   },
   {
     icon: RiTimeLine,
-    title: "Milestone Visibility",
-    desc: "Proactive updates across production readiness, container stuffing, customs clearance, vessel ETD/ETA, and discharge.",
+    title: "Transparent Vessel Tracking",
+    desc: "Clear milestone updates from mill loading and customs release through Suez/Atlantic transit to European port discharge.",
   },
   {
-    icon: RiTruckLine,
-    title: "Flexible Incoterms",
-    desc: "Structured commercial support across FOB, CIF, CFR, and Ex-Works depending on your freight forwarder preferences.",
+    icon: RiAnchorLine,
+    title: "Flexible Commercial Terms",
+    desc: "Quotations structured around CIF EU Port, FOB Origin, CFR, or delivered options aligned with your European freight forwarder.",
   },
 ];
 
@@ -338,7 +374,26 @@ const GlobalNetwork = () => {
         },
       });
 
-      // 3. Map Container Reveal
+      // 3. European Markets Strip Reveal
+      gsap.fromTo(
+        ".eu-country-chip",
+        { y: 14, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.4,
+          stagger: 0.04,
+          ease: "power2.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: ".eu-markets-strip",
+            start: "top 88%",
+            once: true,
+          },
+        }
+      );
+
+      // 4. Map Container Reveal
       gsap.fromTo(
         ".map-panel",
         { y: 30, opacity: 0 },
@@ -356,7 +411,7 @@ const GlobalNetwork = () => {
         }
       );
 
-      // 4. Freight Modes Stagger
+      // 5. Freight Modes Stagger
       gsap.fromTo(
         ".freight-card",
         { y: 30, opacity: 0 },
@@ -375,7 +430,7 @@ const GlobalNetwork = () => {
         }
       );
 
-      // 5. Compliance Cards Stagger
+      // 6. Compliance Cards Stagger
       gsap.fromTo(
         ".compliance-card",
         { y: 26, opacity: 0 },
@@ -394,7 +449,7 @@ const GlobalNetwork = () => {
         }
       );
 
-      // 6. CTA Banner Reveal
+      // 7. CTA Banner Reveal
       gsap.fromTo(
         ".net-cta",
         { y: 32, scale: 0.98, opacity: 0 },
@@ -421,7 +476,7 @@ const GlobalNetwork = () => {
     () => {
       gsap.fromTo(
         ".active-route-arc",
-        { strokeDashoffset: 480, opacity: 0.2 },
+        { strokeDashoffset: 520, opacity: 0.2 },
         {
           strokeDashoffset: 0,
           opacity: 1,
@@ -490,28 +545,28 @@ const GlobalNetwork = () => {
             <div className="net-kicker flex items-center gap-3 mb-5">
               <span className="w-8 h-[2px] bg-[#48D9C5]" />
               <span className="text-xs font-semibold uppercase tracking-[0.24em] text-[#48D9C5]">
-                Global Network &amp; Logistics
+                European Sales &amp; Global Supply Network
               </span>
             </div>
 
             <h1 className="net-title text-4xl sm:text-5xl lg:text-[58px] font-extrabold tracking-tight leading-[1.08]">
-              Connecting Origin Hubs to{" "}
-              <span className="text-[#48D9C5]">Global Ports.</span>
+              Supplying Italy &amp;{" "}
+              <span className="text-[#48D9C5]">Markets Across Europe.</span>
             </h1>
 
             <p className="net-lead mt-6 text-base sm:text-lg text-slate-200/90 leading-relaxed max-w-2xl">
-              From South American commodity ports and Indian cotton clusters to
-              key gateways across the Middle East, Europe, Africa, and
-              Asia-Pacific—our trade corridors are structured for dependable
-              cross-border execution.
+              We sell and distribute directly across most of Europe—including
+              Italy, Germany, the Netherlands, France, Spain, Belgium, and
+              Central Europe—backed by direct commodity sourcing from Brazil and
+              our producer network in India.
             </p>
 
             {/* Key Corridor Pills */}
             <div className="mt-8 flex flex-wrap gap-3">
               {[
-                { icon: RiAnchorLine, text: "Brazil & India Origin Ports" },
-                { icon: RiShipLine, text: "FCL, Bulk, Reefer & Tanker" },
-                { icon: RiGlobalLine, text: "5 Core Trade Regions" },
+                { icon: RiMapPinLine, text: "Italy & Pan-European Sales" },
+                { icon: RiAnchorLine, text: "Genoa • Trieste • Rotterdam • Hamburg" },
+                { icon: RiGlobalLine, text: "Direct Brazil & India Origins" },
               ].map(({ icon: Icon, text }) => (
                 <div
                   key={text}
@@ -526,7 +581,41 @@ const GlobalNetwork = () => {
         </div>
       </section>
 
-      {/* ==================== 2. INTERACTIVE TRADE CORRIDORS MAP ==================== */}
+      {/* ==================== 2. EUROPEAN SALES FOOTPRINT STRIP ==================== */}
+      <section className="eu-markets-strip bg-slate-50 border-b border-slate-200/80 py-10">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="shrink-0">
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#1EA896]">
+                Active Sales Footprint
+              </p>
+              <h2 className="mt-1 text-xl sm:text-2xl font-bold text-[#051B4C]">
+                Serving Commercial Buyers Across Europe
+              </h2>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {EUROPEAN_COUNTRIES.map((country) => {
+                const isItaly = country === "Italy";
+                return (
+                  <span
+                    key={country}
+                    className={`eu-country-chip px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold border ${
+                      isItaly
+                        ? "bg-[#051B4C] border-[#051B4C] text-[#48D9C5] shadow-xs"
+                        : "bg-white border-slate-200 text-slate-700"
+                    }`}
+                  >
+                    {isItaly ? "★ Italy (Key Market)" : country}
+                  </span>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ==================== 3. INTERACTIVE EUROPE & ORIGIN MAP ==================== */}
       <section ref={mapRef} className="py-16 sm:py-20 lg:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           {/* Header + Region Filter Tabs */}
@@ -539,17 +628,17 @@ const GlobalNetwork = () => {
                 </p>
               </div>
               <h2 className="text-3xl sm:text-4xl font-bold text-[#051B4C] tracking-tight">
-                Active Trade Corridors &amp; Maritime Links
+                Direct Supply Lanes Into Italy &amp; Europe
               </h2>
               <p className="mt-3 text-slate-600 text-sm sm:text-base">
-                Select a region below to highlight its sourcing hubs, primary
-                export ports, and active commodity lanes.
+                Filter by European destination region or sourcing origin to
+                explore active ports, shipping lanes, and core commodities.
               </p>
             </div>
 
             <div
               role="tablist"
-              aria-label="Filter global trade corridors by region"
+              aria-label="Filter trade corridors by European market or origin"
               className="flex flex-wrap gap-2"
             >
               {REGIONS.map((reg) => {
@@ -581,17 +670,17 @@ const GlobalNetwork = () => {
               <div className="flex items-center gap-2.5">
                 <span className="w-2 h-2 rounded-full bg-[#48D9C5] animate-pulse" />
                 <span className="uppercase tracking-[0.2em] font-semibold text-white">
-                  BR Worldwide Maritime &amp; Supply Grid
+                  Europe Sales &amp; Maritime Supply Grid
                 </span>
               </div>
               <div className="flex flex-wrap items-center gap-5">
                 <span className="inline-flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#48D9C5]" />
-                  <span>Active Origin / Gateway Hub</span>
+                  <span>EU Destination / Origin Hub</span>
                 </span>
                 <span className="inline-flex items-center gap-2">
                   <span className="w-5 h-[2px] bg-[#38BDF8]" />
-                  <span>Export Shipping Lane</span>
+                  <span>Direct Export Corridor</span>
                 </span>
               </div>
             </div>
@@ -602,7 +691,7 @@ const GlobalNetwork = () => {
                 viewBox="0 0 1000 460"
                 className="w-full h-auto max-h-[440px]"
                 role="img"
-                aria-label="Interactive map of BR Worldwide Trading global shipping corridors"
+                aria-label="Interactive map of BR Worldwide Trading shipping corridors into Italy and Europe"
               >
                 <defs>
                   <linearGradient id="laneGlow" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -610,14 +699,14 @@ const GlobalNetwork = () => {
                     <stop offset="50%" stopColor="#38BDF8" />
                     <stop offset="100%" stopColor="#60A5FA" />
                   </linearGradient>
-                  <radialGradient id="oceanGlow" cx="55%" cy="48%" r="55%">
-                    <stop offset="0%" stopColor="#0D3B8E" stopOpacity="0.4" />
+                  <radialGradient id="euFocusGlow" cx="51%" cy="28%" r="28%">
+                    <stop offset="0%" stopColor="#1EA896" stopOpacity="0.28" />
                     <stop offset="100%" stopColor="#041538" stopOpacity="0" />
                   </radialGradient>
                 </defs>
 
-                {/* Ambient Ocean Glow */}
-                <rect width="1000" height="460" fill="url(#oceanGlow)" />
+                {/* Ambient Europe Focus Glow */}
+                <rect width="1000" height="460" fill="url(#euFocusGlow)" />
 
                 {/* Latitude & Longitude Reference Grid */}
                 {[90, 180, 270, 360].map((y) => (
@@ -643,14 +732,18 @@ const GlobalNetwork = () => {
                   />
                 ))}
 
-                {/* Abstracted Continental Silhouettes for Geographic Context */}
+                {/* Abstracted Continental Silhouettes (Europe subtly highlighted) */}
                 <g fill="rgba(148, 163, 184, 0.14)" stroke="rgba(148, 163, 184, 0.2)" strokeWidth="1">
                   {/* North America */}
                   <path d="M90 75 L230 62 L278 125 L235 198 L168 205 L120 158 Z" />
                   {/* South America */}
                   <path d="M242 238 L315 245 L348 310 L306 410 L262 396 L248 312 Z" />
-                  {/* Europe */}
-                  <path d="M448 82 L556 76 L572 135 L510 156 L454 142 Z" />
+                  {/* Europe — Highlighted Primary Sales Zone */}
+                  <path
+                    d="M446 78 L568 72 L584 138 L528 162 L498 156 L450 154 Z"
+                    fill="rgba(72, 217, 197, 0.18)"
+                    stroke="rgba(72, 217, 197, 0.45)"
+                  />
                   {/* Africa */}
                   <path d="M454 176 L562 178 L608 242 L575 372 L516 378 L468 265 Z" />
                   {/* Middle East & Asia */}
@@ -659,7 +752,7 @@ const GlobalNetwork = () => {
                   <path d="M784 330 L884 328 L902 390 L806 398 Z" />
                 </g>
 
-                {/* Base Dimmed Routes (always visible for context) */}
+                {/* Base Dimmed Routes */}
                 {SHIPPING_LANES.map((lane) => (
                   <path
                     key={`bg-${lane.id}`}
@@ -680,12 +773,12 @@ const GlobalNetwork = () => {
                     stroke="url(#laneGlow)"
                     strokeWidth="2.8"
                     strokeLinecap="round"
-                    strokeDasharray="480"
+                    strokeDasharray="520"
                     className="active-route-arc"
                   />
                 ))}
 
-                {/* Hub Nodes & Labels */}
+                {/* Hub Nodes & Non-Overlapping Labels */}
                 {MAP_HUBS.map((hub) => {
                   const isHighlighted =
                     activeRegion === "all" || hub.region === activeRegion;
@@ -703,25 +796,31 @@ const GlobalNetwork = () => {
                         <circle
                           cx={hub.x}
                           cy={hub.y}
-                          r="13"
+                          r={hub.featured ? "16" : "12"}
                           fill="#48D9C5"
-                          opacity="0.18"
+                          opacity={hub.featured ? "0.28" : "0.18"}
                         />
                       )}
                       <circle
                         cx={hub.x}
                         cy={hub.y}
-                        r={isHighlighted ? 6.5 : 4.5}
+                        r={hub.featured ? 7.5 : isHighlighted ? 6 : 4.5}
                         fill={isHighlighted ? "#48D9C5" : "#64748B"}
                         stroke="#041538"
                         strokeWidth="2"
                       />
                       <text
-                        x={hub.x}
-                        y={hub.y - 14}
-                        textAnchor="middle"
-                        fill={isHighlighted ? "#FFFFFF" : "#94A3B8"}
-                        fontSize="11.5"
+                        x={hub.labelX}
+                        y={hub.labelY}
+                        textAnchor={hub.anchor}
+                        fill={
+                          hub.featured && isHighlighted
+                            ? "#48D9C5"
+                            : isHighlighted
+                            ? "#FFFFFF"
+                            : "#94A3B8"
+                        }
+                        fontSize={hub.featured ? "12" : "11"}
                         fontWeight={isHighlighted ? "700" : "500"}
                       >
                         {hub.name}
@@ -758,67 +857,115 @@ const GlobalNetwork = () => {
 
           {/* Regional Hub Detail Cards */}
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {visibleHubs.map((hub) => (
-              <article
-                key={hub.id}
-                className="hub-card rounded-2xl bg-slate-50 border border-slate-200/90 hover:bg-white hover:border-[#1EA896]/50 hover:shadow-md transition-[background-color,border-color,box-shadow] duration-300 p-6 sm:p-7 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-3 mb-4">
-                    <span className="px-3 py-1 rounded-full bg-[#051B4C] text-[#48D9C5] text-[11px] font-semibold uppercase tracking-wider">
-                      {hub.role}
-                    </span>
-                    <RiMapPinLine size={19} className="text-[#1EA896] shrink-0" />
+            {visibleHubs.map((hub) => {
+              const isItalyCard = hub.id === "italy";
+              return (
+                <article
+                  key={hub.id}
+                  className={`hub-card rounded-2xl border p-6 sm:p-7 flex flex-col justify-between transition-[background-color,border-color,box-shadow] duration-300 ${
+                    isItalyCard
+                      ? "bg-[#051B4C] text-white border-[#051B4C] shadow-[0_20px_45px_-18px_rgba(5,27,76,0.45)]"
+                      : "bg-slate-50 border-slate-200/90 hover:bg-white hover:border-[#1EA896]/50 hover:shadow-md"
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-3 mb-4">
+                      <span
+                        className={`px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider ${
+                          isItalyCard
+                            ? "bg-[#1EA896] text-white"
+                            : "bg-[#051B4C] text-[#48D9C5]"
+                        }`}
+                      >
+                        {hub.role}
+                      </span>
+                      <RiMapPinLine
+                        size={19}
+                        className={
+                          isItalyCard
+                            ? "text-[#48D9C5] shrink-0"
+                            : "text-[#1EA896] shrink-0"
+                        }
+                      />
+                    </div>
+
+                    <h3
+                      className={`text-2xl font-bold tracking-tight ${
+                        isItalyCard ? "text-white" : "text-[#051B4C]"
+                      }`}
+                    >
+                      {hub.region}
+                    </h3>
+
+                    <p
+                      className={`mt-1.5 text-xs font-semibold flex items-center gap-1.5 ${
+                        isItalyCard ? "text-[#48D9C5]" : "text-[#0066CC]"
+                      }`}
+                    >
+                      <RiAnchorLine size={14} className="shrink-0" />
+                      <span>{hub.ports}</span>
+                    </p>
+
+                    <p
+                      className={`mt-3 text-sm leading-relaxed ${
+                        isItalyCard ? "text-slate-300" : "text-slate-600"
+                      }`}
+                    >
+                      {hub.summary}
+                    </p>
+
+                    <ul
+                      className={`mt-5 pt-4 border-t space-y-2 ${
+                        isItalyCard ? "border-white/15" : "border-slate-200/75"
+                      }`}
+                    >
+                      {hub.commodities.map((item) => (
+                        <li
+                          key={item}
+                          className={`flex items-start gap-2 text-xs sm:text-sm ${
+                            isItalyCard ? "text-slate-200" : "text-slate-700"
+                          }`}
+                        >
+                          <RiCheckboxCircleLine
+                            size={16}
+                            className={`shrink-0 mt-0.5 ${
+                              isItalyCard ? "text-[#48D9C5]" : "text-[#1EA896]"
+                            }`}
+                          />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
 
-                  <h3 className="text-2xl font-bold text-[#051B4C] tracking-tight">
-                    {hub.region}
-                  </h3>
-
-                  <p className="mt-1.5 text-xs font-semibold text-[#0066CC] flex items-center gap-1.5">
-                    <RiAnchorLine size={14} className="shrink-0" />
-                    <span>{hub.ports}</span>
-                  </p>
-
-                  <p className="mt-3 text-sm text-slate-600 leading-relaxed">
-                    {hub.summary}
-                  </p>
-
-                  <ul className="mt-5 pt-4 border-t border-slate-200/75 space-y-2">
-                    {hub.commodities.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-2 text-xs sm:text-sm text-slate-700"
-                      >
-                        <RiCheckboxCircleLine
-                          size={16}
-                          className="text-[#1EA896] shrink-0 mt-0.5"
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="mt-6 pt-4 border-t border-slate-200/70">
-                  <Link
-                    to={`/contact?region=${encodeURIComponent(hub.region)}`}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#051B4C] hover:text-[#1EA896] transition-colors group"
+                  <div
+                    className={`mt-6 pt-4 border-t ${
+                      isItalyCard ? "border-white/15" : "border-slate-200/70"
+                    }`}
                   >
-                    <span>Inquire for {hub.region} Corridor</span>
-                    <RiArrowRightUpLine
-                      size={17}
-                      className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    />
-                  </Link>
-                </div>
-              </article>
-            ))}
+                    <Link
+                      to={`/contact?region=${encodeURIComponent(hub.region)}`}
+                      className={`inline-flex items-center gap-1.5 text-sm font-semibold transition-colors group ${
+                        isItalyCard
+                          ? "text-[#48D9C5] hover:text-white"
+                          : "text-[#051B4C] hover:text-[#1EA896]"
+                      }`}
+                    >
+                      <span>Inquire for {hub.id === "italy" ? "Italy" : hub.region}</span>
+                      <RiArrowRightUpLine
+                        size={17}
+                        className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      />
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* ==================== 3. MULTI-MODAL FREIGHT CAPABILITIES ==================== */}
+      {/* ==================== 4. MULTI-MODAL FREIGHT CAPABILITIES ==================== */}
       <section className="py-16 lg:py-24 bg-slate-50 border-y border-slate-200/75">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
@@ -826,16 +973,16 @@ const GlobalNetwork = () => {
               <div className="flex items-center gap-3 mb-3">
                 <span className="w-7 h-[2px] bg-[#1EA896]" />
                 <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#0066CC]">
-                  Logistics Infrastructure
+                  European Logistics Infrastructure
                 </p>
               </div>
               <h2 className="text-3xl sm:text-4xl font-bold text-[#051B4C] tracking-tight">
-                Freight Modes Matched to Every Commodity
+                Maritime &amp; Inland Delivery Built for Europe
               </h2>
             </div>
             <p className="text-sm text-slate-600 max-w-md">
-              Transit windows and vessel routing depend on seasonal carrier
-              schedules, cargo type, and destination port requirements.
+              Transit schedules and port discharge windows vary by carrier line,
+              commodity class, and European customs procedures.
             </p>
           </div>
 
@@ -866,7 +1013,7 @@ const GlobalNetwork = () => {
         </div>
       </section>
 
-      {/* ==================== 4. TRADE COMPLIANCE & PORT SUPPORT ==================== */}
+      {/* ==================== 5. EU COMPLIANCE & PORT SUPPORT ==================== */}
       <section className="py-16 lg:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <div className="grid lg:grid-cols-12 gap-12 items-center">
@@ -875,21 +1022,22 @@ const GlobalNetwork = () => {
               <div className="flex items-center gap-3">
                 <span className="w-7 h-[2px] bg-[#1EA896]" />
                 <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#0066CC]">
-                  Cross-Border Governance
+                  European Trade Readiness
                 </p>
               </div>
               <h2 className="text-3xl sm:text-4xl font-bold text-[#051B4C] tracking-tight leading-tight">
-                Compliance Built Into Every Trade Lane
+                Documentation Aligned With EU Import Standards
               </h2>
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                Moving agricultural goods, frozen protein, crude oil, and Indian
-                cotton across borders demands exact paperwork. Our trade desk
-                coordinates pre-shipment inspections, origin certificates, and
-                shipping instructions so consignments clear smoothly.
+                Selling agricultural commodities, frozen protein, and Indian
+                cotton into Italy and wider European markets requires accurate
+                documentation from the start. Our trade desk coordinates
+                inspections, origin certificates, and shipping paperwork before
+                vessel arrival.
               </p>
 
               <div className="pt-2 flex flex-wrap gap-2.5">
-                {["FOB", "CIF", "CFR", "Ex-Works", "LC / Wire Aligned"].map(
+                {["CIF EU Port", "FOB Origin", "CFR", "EUR / USD Terms", "SGS / Intertek"].map(
                   (term) => (
                     <span
                       key={term}
@@ -929,7 +1077,7 @@ const GlobalNetwork = () => {
         </div>
       </section>
 
-      {/* ==================== 5. CORRIDOR INQUIRY CTA ==================== */}
+      {/* ==================== 6. EUROPEAN BUYER CTA ==================== */}
       <section className="py-16 lg:py-24 px-5 sm:px-8 lg:px-10 bg-slate-50 border-t border-slate-200/75">
         <div className="net-cta max-w-7xl mx-auto relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#051B4C] via-[#07286A] to-[#0B4B75] text-white px-6 py-14 sm:px-12 sm:py-16 lg:px-16 shadow-[0_24px_60px_-15px_rgba(5,27,76,0.45)]">
           <div
@@ -940,24 +1088,24 @@ const GlobalNetwork = () => {
           <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-8">
             <div className="max-w-2xl space-y-3">
               <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#48D9C5]">
-                Expand Into Your Destination Port
+                Importing Into Italy or Europe?
               </p>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
-                Shipping to a Port Outside Our Listed Hubs?
+                Request a Tailored European Delivery Quote
               </h2>
               <p className="text-slate-200 text-sm sm:text-base leading-relaxed">
-                Share your destination port, target commodity, and volume. Our
-                logistics partners can quote custom ocean, reefer, or air routes
-                tailored to your import schedule.
+                Share your destination port—whether Genoa, Trieste, Rotterdam,
+                Hamburg, Valencia, or another European hub—along with your
+                target commodity and volume for a direct commercial offer.
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-4 shrink-0">
               <Link
-                to="/contact"
+                to="/contact?region=Italy%20%2F%20Europe"
                 className="inline-flex items-center gap-2.5 px-7 py-4 rounded-sm bg-[#1EA896] hover:bg-[#189484] text-white text-sm sm:text-base font-semibold shadow-lg transition-colors duration-300 group"
               >
-                <span>Request Route Quote</span>
+                <span>Request EU Quote</span>
                 <RiArrowRightLine
                   size={18}
                   className="transition-transform duration-300 group-hover:translate-x-1"
@@ -974,6 +1122,7 @@ const GlobalNetwork = () => {
           </div>
         </div>
       </section>
+
       <Footer />
     </div>
   );
