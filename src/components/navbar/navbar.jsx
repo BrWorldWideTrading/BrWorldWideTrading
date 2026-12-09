@@ -176,11 +176,18 @@ const Navbar = ({ children }) => {
                 <span>info@brworldwidetrading.com</span>
               </a>
               <a
-                href="tel:+910000000000"
+                href="tel:+918097076655"
                 className="flex items-center gap-1.5 hover:text-white transition-colors"
               >
                 <RiPhoneLine size={14} className="text-sky-400" />
-                <span>+91 00000 00000</span>
+                <span>+91 80970 76655</span>
+              </a>
+              <a
+                href="tel:+917400414500"
+                className="flex items-center gap-1.5 hover:text-white transition-colors"
+              >
+                <RiPhoneLine size={14} className="text-sky-400" />
+                <span>+91 74004 14500</span>
               </a>
             </div>
           </div>
